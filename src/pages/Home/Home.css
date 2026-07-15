@@ -1,0 +1,914 @@
+/* Immersive Landing Layout Grid System & Variables */
+.home-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-section {
+  padding: 80px 0;
+}
+
+.home-section-alt {
+  padding: 80px 0;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+  margin-bottom: var(--space-2xl);
+  max-width: 800px;
+}
+
+.section-header.text-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary-green);
+  background-color: var(--light-green);
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+}
+
+.home-section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.home-section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* SECTION 1: Curated Horizontal Trail Cards */
+.horizontal-trails-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.horizontal-trail-card {
+  display: flex;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.horizontal-trail-card:hover {
+  border-color: rgba(76, 175, 80, 0.25);
+}
+
+.trail-card-image-box {
+  width: 38%;
+  position: relative;
+  overflow: hidden;
+}
+
+.trail-card-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.horizontal-trail-card:hover .trail-card-image-box img {
+  transform: scale(1.03);
+}
+
+.difficulty-badge {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.difficulty-badge.easy { background-color: var(--light-green); color: var(--primary-green); }
+.difficulty-badge.moderate { background-color: #E3F2FD; color: #1E88E5; }
+.difficulty-badge.challenging { background-color: #FFF3E0; color: var(--warning-orange); }
+.difficulty-badge.expert { background-color: #FFEBEE; color: var(--danger-red); }
+
+.trail-card-details {
+  flex: 1;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.trail-card-header {
+  margin-bottom: var(--space-sm);
+}
+
+.trail-region {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.trail-name {
+  font-size: 1.6rem;
+  font-weight: 850;
+  color: var(--text-dark);
+  margin-top: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.trail-name:hover {
+  color: var(--primary-green);
+}
+
+.trail-description {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.trail-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.spec-item svg {
+  color: var(--secondary-green);
+}
+
+.spec-item.rating {
+  color: var(--text-dark);
+}
+
+.spec-item.rating svg {
+  color: var(--accent-gold);
+}
+
+/* SECTION 2: Nearby Adventures Grid */
+.nearby-trails-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.nearby-trail-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.nearby-trail-card:hover {
+  border-color: rgba(76, 175, 80, 0.2);
+}
+
+.nearby-img-container {
+  width: 100%;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-light);
+}
+
+.nearby-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.nearby-trail-card:hover .nearby-img-container img {
+  transform: scale(1.03);
+}
+
+.proximity-badge-overlay {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nearby-card-body {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.nearby-region {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.nearby-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 4px 0 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-dark);
+}
+
+.nearby-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.difficulty-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.difficulty-dot.easy { background-color: var(--secondary-green); }
+.difficulty-dot.moderate { background-color: #1E88E5; }
+.difficulty-dot.challenging { background-color: var(--warning-orange); }
+.difficulty-dot.expert { background-color: var(--danger-red); }
+
+/* SECTION 3: Trek Buddy (Expeditions Grid) */
+.expeditions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.expedition-card {
+  height: 100%;
+}
+
+.expedition-owner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.expedition-owner img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-gold);
+}
+
+.owner-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.owner-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.owner-name-row strong {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.verified-badge-pill {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #D4AF37;
+  background-color: rgba(212, 175, 55, 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.owner-meta span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.expedition-details {
+  margin-bottom: var(--space-md);
+  flex-grow: 1;
+}
+
+.expedition-trek {
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.expedition-dest {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.expedition-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.expedition-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.exp-tag {
+  background: var(--bg-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: var(--text-dark);
+}
+
+.exp-tag.difficulty {
+  background-color: var(--light-green);
+  color: var(--primary-green);
+}
+
+.expedition-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-md);
+}
+
+.slots-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.slots-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.slots-header strong {
+  color: var(--text-dark);
+}
+
+.slots-progress-bar {
+  background: var(--border-color);
+  height: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.slots-progress-fill {
+  height: 100%;
+  background-color: var(--primary-green);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* SECTION 4: Community Highlights Layout */
+.community-highlights-row {
+  display: grid;
+  grid-template-columns: 55% 40%;
+  gap: 5%;
+}
+
+.column-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: var(--space-lg);
+  color: var(--text-dark);
+}
+
+.dispatch-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.dispatch-post-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: var(--space-lg);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+}
+
+.dispatch-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.author-avatar-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--light-green);
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-info strong {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.author-info span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.warning-flag-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background-color: #FFEBEE;
+  color: var(--danger-red);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.dispatch-post-content {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-bottom: var(--space-sm);
+}
+
+.dispatch-post-footer {
+  display: flex;
+  gap: var(--space-md);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-xs);
+}
+
+.feed-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.feed-action-btn:hover {
+  color: var(--primary-green);
+}
+
+.feed-action-btn svg[fill="currentColor"] {
+  color: var(--danger-red);
+}
+
+.journals-column-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.home-journal-item {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+  cursor: pointer;
+}
+
+.journal-item-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.journal-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.home-journal-item:hover .journal-item-img img {
+  transform: scale(1.03);
+}
+
+.journal-item-details {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.journal-item-trail {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.journal-item-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 4px 0;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.journal-item-excerpt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  display: -webkit-box;
+  WebkitLineClamp: 2;
+  WebkitBoxOrient: 'vertical';
+}
+
+.journal-item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-xs);
+}
+
+.author-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* SECTION 5: Featured Products Grid */
+.home-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.premium-product-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: var(--space-md);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-product-card:hover {
+  border-color: rgba(76, 175, 80, 0.2);
+}
+
+.product-image-container {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-light);
+  position: relative;
+  cursor: pointer;
+}
+
+.product-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.premium-product-card:hover .product-image-container img {
+  transform: scale(1.03);
+}
+
+.discount-overlay-badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background: var(--danger-red);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.product-body {
+  padding: var(--space-sm) 0 0 0;
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-category-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.product-rating {
+  color: var(--accent-gold);
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 4px 0 12px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.prices {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.original-price {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.current-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.product-cart-btn {
+  background: var(--light-green);
+  border: none;
+  color: var(--primary-green);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.product-cart-btn:hover {
+  background-color: var(--primary-green);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* SECTION 6: Timeline Event Calendar Styles */
+.timeline-container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background-color: var(--border-color);
+}
+
+.timeline-event-card {
+  position: relative;
+  width: 50%;
+  padding: 0 var(--space-xl) var(--space-xl) var(--space-xl);
+}
+
+.timeline-event-card.left-side {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-event-card.right-side {
+  left: 50%;
+  text-align: left;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--white);
+  border: 4px solid var(--secondary-green);
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.timeline-event-card.left-side .timeline-dot {
+  right: -8px;
+}
+
+.timeline-event-card.right-side .timeline-dot {
+  left: -8px;
+}
+
+.timeline-content {
+  margin: 0 !important;
+  display: inline-block;
+  width: 100%;
+  background: var(--white);
+  border-radius: 20px;
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.timeline-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-date-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--light-green);
+  color: var(--primary-green);
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-slots-filled {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.timeline-event-title {
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: var(--text-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.timeline-event-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
+}
+
+.timeline-event-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-sm);
+}
+
+.organizer-span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+  .horizontal-trail-card {
+    flex-direction: column;
+  }
+  .trail-card-image-box {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+  
+  .nearby-trails-grid, .expeditions-grid, .home-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .community-highlights-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .timeline-container::before {
+    left: 20px;
+  }
+  
+  .timeline-event-card {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 50px;
+    padding-right: 0;
+    text-align: left !important;
+  }
+
+  .timeline-event-card.left-side .timeline-dot,
+  .timeline-event-card.right-side .timeline-dot {
+    left: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nearby-trails-grid, .expeditions-grid, .home-products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .home-section-title {
+    font-size: 2rem;
+  }
+  
+  .home-section {
+    padding: 40px 0;
+  }
+  
+  .home-section-alt {
+    padding: 40px 0;
+  }
+}

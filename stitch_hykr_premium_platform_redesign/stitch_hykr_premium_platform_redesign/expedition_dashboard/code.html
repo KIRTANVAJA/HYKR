@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HYKR | Expedition Planner Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d7e4ec",
+                    "surface-container-low": "#e9f6fd",
+                    "surface-container-high": "#ddeaf2",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-primary-container": "#90d689",
+                    "primary-fixed-dim": "#91d78a",
+                    "secondary-container": "#91f78e",
+                    "tertiary-fixed": "#ffe088",
+                    "on-secondary-fixed": "#002204",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#78dc77",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#cfdce4",
+                    "on-surface": "#111d23",
+                    "background": "#f4faff",
+                    "surface-container": "#e3f0f8",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00731e",
+                    "outline-variant": "#c0c9bb",
+                    "primary": "#00450d",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#cca830",
+                    "surface-container-highest": "#d7e4ec",
+                    "secondary": "#006e1c",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#2a6b2c",
+                    "surface-bright": "#f4faff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005313",
+                    "primary-container": "#1b5e20",
+                    "inverse-surface": "#263238",
+                    "tertiary": "#735c00",
+                    "surface": "#f4faff",
+                    "on-surface-variant": "#41493e",
+                    "inverse-primary": "#91d78a",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "inverse-on-surface": "#e6f3fb",
+                    "outline": "#717a6d",
+                    "on-tertiary-container": "#4f3e00",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#94f990",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-background": "#111d23",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#acf4a4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "stack-md": "24px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "stack-sm": "12px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d7e4ec;
+            border-radius: 10px;
+        }
+        .scale-102:hover {
+            transform: scale(1.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-[0px_10px_30px_rgba(38,50,56,0.04)] h-20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-full">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-headline-lg tracking-tighter text-primary">HYKR</span>
+<nav class="hidden md:flex items-center gap-8 ml-8">
+<a class="text-primary font-bold border-b-2 border-primary py-2 transition-colors duration-300" href="#">Overview</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Expeditions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Guides</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Logistics</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border-2 border-primary-fixed">
+<img alt="User profile" data-alt="A professional close-up portrait of a rugged outdoor expedition planner with a friendly expression. The lighting is soft and natural, reflecting a high-end basecamp aesthetic. The background is slightly blurred with hints of pine trees and morning mist, maintaining a serene and sophisticated brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC509I7d0bq9b404IZGv6ZC1MskDGHgAvIjJilB6uRIWMVXjFuDHHyd4Jz9Ykhh45V_WaDvxNp3iMmU8gn50FyXmE3dG2vjXvcNsaWZRRwmmExSVvaBZA54LJbPEfUWS5YLiv8oflOoMC-eaznX8xFqWlEEEVT3sMD2uwnmd7t0_A3LkQnl39wkoxM77_fYSLxOP0tS4A3s4KG3IMN5mJF-ppOXfFJPcY_dqcifSFx1fIm8OmrgGgb7aQpGDZ3Z6_UET0Ie24wMyYmI"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-stack-lg max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Welcome & Quick Actions -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md mb-stack-lg">
+<div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Basecamp Dashboard</h1>
+<p class="text-on-surface-variant font-body-lg">Welcome back, Chief Planner. Your expeditions are currently in high gear.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="bg-surface-container-low text-primary px-6 py-3 rounded-[16px] font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_export">file_export</span>
+                    Export Data
+                </button>
+<button class="bg-primary text-white px-6 py-3 rounded-[16px] font-label-md flex items-center gap-2 hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_circle">add_circle</span>
+                    Create New Expedition
+                </button>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Active Expeditions -->
+<div class="glass-card p-stack-md rounded-[32px] shadow-[0px_10px_30px_rgba(38,50,56,0.04)] scale-102 transition-transform duration-200 border border-white/20">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+</div>
+<span class="text-on-secondary-container bg-secondary-container px-3 py-1 rounded-full text-[12px] font-bold">+12% vs last month</span>
+</div>
+<h3 class="font-label-md text-on-surface-variant uppercase tracking-widest mb-1">Active Expeditions</h3>
+<p class="font-display-lg text-headline-lg text-primary">42</p>
+<div class="mt-4 flex -space-x-3 overflow-hidden">
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="A portrait of a male hiker in his 30s with outdoor gear, in a bright morning sun environment. The photo has high-key lighting and a fresh nature aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv64AJ5lY-pvmcImoj_XHLl6nAemBjqvU6HncbyS0rpXxl-twjGgULwI4EUJ3edotXWXpY87FEtKLFJFxVWoAv_tmjXtI-KHBZHDImLFQA8f9KzsDouH_ym1nvA-PsV85HuQDo_WJsirWeShxQSQANpQ4LFDMMt0chsG2gLaSGRE81ld7GE5rlZ1Otn9f6qUy4W6-OfFvjNyFhKqxWxSOAFxeQSUrGCGvW7R6IHJtEyEXNhBKijpRWg-iAnKbrD-4IPKCSk2UGIAUG"/>
+<img alt="" class="inline-block h-8 w-8 rounded-full ring-2 ring-white" data-alt="A smiling woman with trekking gear, captured in a high-contrast natural setting with beautiful soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuLoBFj_4BqIvd6EZrK19sQymdf8X4Mdsk5vupLpI_dRp0k6c1fWBbCQYuXuTnPMChcpUEI4Og4_5dB9RTw7PUVpHomx0Ya5w6_2ay9z6WZxmbUIiIowfkjMBnWW01jE6Dzz1ueZnLqHAU3XA0QnNqiPqwSU_8juX5FxynQYY1l26kXGewHmjq-sRY3P-pZyTmFaCHwn2qrBJjqIa1JYmWePogDzOVJxOYDsugeDwNWjpZNSExXON4LVX6--p_ALSbV_qJZOwOjBTY"/>
+<div class="h-8 w-8 rounded-full bg-surface-container flex items-center justify-center text-[10px] font-bold text-on-surface-variant ring-2 ring-white">+18</div>
+</div>
+</div>
+<!-- Safety Alerts -->
+<div class="glass-card p-stack-md rounded-[32px] shadow-[0px_10px_30px_rgba(38,50,56,0.04)] scale-102 transition-transform duration-200 border border-white/20">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary-fixed/30 rounded-2xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+</div>
+<span class="text-tertiary-container font-bold text-[12px]">2 Priority</span>
+</div>
+<h3 class="font-label-md text-on-surface-variant uppercase tracking-widest mb-1">Safety Alerts</h3>
+<p class="font-display-lg text-headline-lg text-primary">03</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-body-md text-on-surface-variant">Weather advisory: Patagonia South</span>
+</div>
+</div>
+<!-- Community Growth -->
+<div class="glass-card p-stack-md rounded-[32px] shadow-[0px_10px_30px_rgba(38,50,56,0.04)] scale-102 transition-transform duration-200 border border-white/20">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-secondary font-bold text-[12px]">High Engagement</span>
+</div>
+</div>
+<h3 class="font-label-md text-on-surface-variant uppercase tracking-widest mb-1">Community Growth</h3>
+<p class="font-display-lg text-headline-lg text-primary">12.8k</p>
+<div class="mt-4 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Charts & Activity -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Trekker Activity Trend -->
+<div class="lg:col-span-2 glass-card p-stack-md rounded-[32px] shadow-[0px_10px_30px_rgba(38,50,56,0.04)]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-primary">Trekker Activity Trends</h2>
+<select class="bg-surface-container-low border-none rounded-xl text-label-md text-on-surface-variant">
+<option>Last 30 Days</option>
+<option>Last 6 Months</option>
+</select>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="h-64 w-full flex items-end gap-3 px-2">
+<div class="flex-1 bg-primary-fixed/20 rounded-t-lg h-[40%] hover:bg-primary/20 transition-all cursor-pointer relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">1.2k</div>
+</div>
+<div class="flex-1 bg-primary-fixed/40 rounded-t-lg h-[65%] hover:bg-primary/40 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary-fixed/30 rounded-t-lg h-[55%] hover:bg-primary/30 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary-fixed/60 rounded-t-lg h-[85%] hover:bg-primary/60 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[95%] hover:bg-primary/80 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 rounded-t-lg h-[70%] hover:bg-primary/40 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary-fixed/25 rounded-t-lg h-[45%] hover:bg-primary/25 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 bg-primary-fixed/50 rounded-t-lg h-[75%] hover:bg-primary/50 transition-all cursor-pointer relative group"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-label-md text-on-surface-variant px-2 uppercase tracking-widest">
+<span>Week 01</span>
+<span>Week 02</span>
+<span>Week 03</span>
+<span>Week 04</span>
+</div>
+</div>
+<!-- Expedition Snapshot Card -->
+<div class="relative rounded-[32px] overflow-hidden group shadow-xl">
+<img alt="Featured Trail" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A breathtaking aerial view of a winding trail through a lush, deep green valley surrounded by sharp granite mountain peaks. The lighting is early morning with a soft golden glow touching the summits. The overall aesthetic is epic, serene, and sophisticated, consistent with a high-end adventure brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAii_QtiH1fp4CmmaIyU_H0QCa7vZy8QNYEObl-kN_V08WdrR3WeofmoBaSDCcU04aQ-m7bQC1suMpdRPQu0ksr3CkCmxJiu8aTB8nXf0yuGbeCoMspiGYs9ItHHzWzyF2HYIdx8BwMKS-J_eceFIYtAkerK8leN7uZMx4oCGj3HDVMY_DK_oEoY2Epn9Zb5xG8sTcHF8ViYz1hd2DoOTCyKnrgCE-UTw4iJzfYKgB33_lL9yVwk1oO0soB4hCjHyYd80RUxhkYRNVE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-0 p-stack-md text-white">
+<span class="bg-secondary px-3 py-1 rounded-full text-[12px] font-bold mb-3 inline-block">Featured Mission</span>
+<h3 class="font-headline-md mb-2">The Emerald Pass Traverse</h3>
+<p class="text-white/80 text-body-md mb-4">12 Registered Planners • Level: Hard</p>
+<button class="w-full bg-white/20 backdrop-blur-md border border-white/30 py-3 rounded-xl hover:bg-white/30 transition-all font-label-md">View Details</button>
+</div>
+</div>
+</section>
+<!-- Recent Expeditions Table -->
+<section class="glass-card rounded-[32px] shadow-[0px_10px_30px_rgba(38,50,56,0.04)] overflow-hidden">
+<div class="p-stack-md border-b border-surface-container flex justify-between items-center">
+<h2 class="font-headline-md text-primary">Recent Expeditions</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 font-label-md">
+                    View All <span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant uppercase text-[12px] tracking-widest font-label-md">
+<th class="px-8 py-4">Expedition Name</th>
+<th class="px-8 py-4">Lead Guide</th>
+<th class="px-8 py-4">Status</th>
+<th class="px-8 py-4">Progress</th>
+<th class="px-8 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="mountaineering">engineering</span>
+</div>
+<div>
+<p class="font-semibold text-primary">Nordic Peak Ascent</p>
+<p class="text-[12px] text-on-surface-variant">Lofoten Islands, NO</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface font-body-md">Erik Thorvald</td>
+<td class="px-8 py-6">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-[12px] font-bold">Active</span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="landscape">landscape</span>
+</div>
+<div>
+<p class="font-semibold text-primary">Andean Sky Trail</p>
+<p class="text-[12px] text-on-surface-variant">Cusco Region, PE</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface font-body-md">S. Rodriguez</td>
+<td class="px-8 py-6">
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-[12px] font-bold">In Review</span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[20%]"></div>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="forest">forest</span>
+</div>
+<div>
+<p class="font-semibold text-primary">Mistwood Trek</p>
+<p class="text-[12px] text-on-surface-variant">Pacific NW, US</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface font-body-md">Marcus Greene</td>
+<td class="px-8 py-6">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-[12px] font-bold">Active</span>
+</td>
+<td class="px-8 py-6">
+<div class="w-32 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[90%]"></div>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-stack-lg bg-surface-container-lowest border-t border-surface-container">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col md:flex-row justify-between items-start gap-stack-md">
+<div>
+<span class="font-display-lg text-headline-md text-primary mb-2 block">HYKR</span>
+<p class="text-on-surface-variant max-w-xs">Empowering modern expedition planners with rugged intelligence and sophisticated tools.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-stack-lg">
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-primary uppercase">Company</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-primary uppercase">Resources</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Safety Guidelines</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-primary uppercase">Legal</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 border-t border-surface-container text-center md:text-left">
+<p class="text-on-surface-variant text-body-md">© 2024 HYKR Adventure Platforms. All rights reserved.</p>
+</div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl flex justify-around items-center py-2 px-4 shadow-[0px_-10px_30px_rgba(38,50,56,0.04)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="text-[10px] font-label-md">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="timeline">timeline</span>
+<span class="text-[10px] font-label-md">Track</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-label-md">Community</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-[10px] font-label-md">Shop</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for the charts to simulate loading/interactivity
+        document.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.flex-1.bg-primary-fixed');
+            bars.forEach(bar => {
+                bar.addEventListener('mouseenter', () => {
+                    bar.style.transform = 'translateY(-4px)';
+                });
+                bar.addEventListener('mouseleave', () => {
+                    bar.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body></html>

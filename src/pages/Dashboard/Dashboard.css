@@ -1,0 +1,227 @@
+.dashboard-container {
+  padding: var(--space-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.dashboard-welcome h1 {
+  font-size: 2.2rem;
+  color: var(--text-dark);
+}
+
+.dashboard-welcome p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Metric summary grids */
+.dashboard-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+/* Multi-column layout */
+.dashboard-content-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--space-xl);
+}
+
+.dashboard-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Widget Header styles */
+.widget-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+/* Recent activities logs */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  transition: var(--transition);
+}
+
+.activity-item:hover {
+  border-color: rgba(76, 175, 80, 0.3);
+  background-color: var(--white);
+}
+
+.activity-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.activity-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.activity-xp {
+  font-weight: 700;
+  color: var(--primary-green);
+  font-family: var(--font-display);
+}
+
+/* Badges wrap in dashboard */
+.dashboard-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: var(--space-xs);
+}
+
+.dashboard-badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  background-color: var(--bg-light);
+  transition: var(--transition);
+}
+
+.dashboard-badge-card:hover {
+  border-color: var(--secondary-green);
+  transform: translateY(-2px);
+}
+
+.dashboard-badge-card.unlocked {
+  border-color: rgba(212, 175, 55, 0.3);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+.dashboard-badge-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.dashboard-badge-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Bookings widgets */
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.booking-card {
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booking-guide {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.booking-details {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* XP visual representation inside card */
+.dashboard-xp-wrapper {
+  margin-top: var(--space-xs);
+}
+
+.dashboard-xp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-xxs);
+}
+
+.dashboard-xp-bar-outer {
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dashboard-xp-bar-inner {
+  height: 100%;
+  background: linear-gradient(to right, var(--primary-green), var(--secondary-green));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+@media (max-width: 992px) {
+  .dashboard-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-content-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .dashboard-welcome h1 {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,357 @@
+.community-page-container {
+  padding: var(--space-2xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Tab selector buttons */
+.community-tab-bar {
+  display: flex;
+  gap: var(--space-sm);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--space-sm);
+}
+
+/* Card directories */
+.guides-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.campsites-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Guide Card layout modifications */
+.guide-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  justify-content: space-between;
+  height: 100%;
+}
+
+.guide-profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.guide-profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--secondary-green);
+}
+
+.guide-profile-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+}
+
+.guide-profile-spec {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.guide-profile-bio {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  height: 58px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+.guide-profile-meta {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--bg-light);
+  border-radius: 8px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.85rem;
+  border: 1px solid var(--border-color);
+}
+
+/* Expedition checklist layout */
+.checklist-container-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: var(--space-xl);
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.checklist-item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  transition: var(--transition);
+}
+
+.checklist-item-row.checked {
+  border-color: rgba(76, 175, 80, 0.15);
+  background-color: rgba(76, 175, 80, 0.02);
+}
+
+.checklist-chk-box {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-green);
+  cursor: pointer;
+}
+
+.checklist-chk-label {
+  flex-grow: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.checklist-item-row.checked .checklist-chk-label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Custom overlay booking modal */
+.booking-overlay-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(38, 50, 56, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.booking-modal-content {
+  background-color: var(--color-bg-surface);
+  max-width: 500px;
+  width: 100%;
+  border-radius: var(--border-radius);
+  padding: var(--space-xl);
+  box-shadow: var(--box-shadow);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+.booking-modal-summary {
+  background-color: var(--light-green);
+  border: 1px dashed var(--primary-green);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  margin: var(--space-md) 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 992px) {
+  .checklist-container-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .community-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .community-tab-bar {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 6px;
+  }
+}
+
+/* Forum styling */
+.forum-container-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+.forum-create-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+}
+
+.forum-posts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.forum-post-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: var(--transition);
+}
+
+.forum-post-card.reported {
+  border-color: var(--danger-red);
+  background-color: rgba(211, 47, 47, 0.01);
+}
+
+.forum-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forum-post-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.forum-post-author {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.forum-post-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.forum-post-content {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.forum-post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.forum-post-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.forum-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 6px;
+}
+
+.forum-action-btn:hover {
+  background-color: var(--bg-light);
+  color: var(--primary-green);
+}
+
+.forum-action-btn.liked {
+  color: var(--primary-green);
+}
+
+.forum-action-btn.delete-btn:hover {
+  color: var(--danger-red);
+}
+
+.forum-comments-section {
+  background-color: var(--bg-light);
+  border-radius: 8px;
+  padding: var(--space-md);
+  margin-top: var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: 1px solid var(--border-color);
+}
+
+.forum-comment-row {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--space-xs);
+}
+
+.forum-comment-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.forum-comment-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.forum-comment-author {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.forum-comment-date {
+  color: var(--text-muted);
+}
+
+.forum-comment-content {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.forum-comment-form {
+  display: flex;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}

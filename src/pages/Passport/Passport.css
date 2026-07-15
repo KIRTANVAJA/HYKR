@@ -1,0 +1,266 @@
+.passport-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+}
+
+/* ID Card Styles */
+.id-card-element {
+  background: linear-gradient(135deg, #0F3E12 0%, #1B5E20 100%);
+  border: 2px solid var(--accent-gold);
+  border-radius: 20px;
+  color: var(--white);
+  padding: var(--space-lg);
+  box-shadow: 0 15px 35px rgba(27, 94, 32, 0.25);
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.id-card-element::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.id-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: var(--space-xs);
+}
+
+.id-card-header h3 {
+  font-size: 1.25rem;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.id-card-header p {
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.id-card-qr-box {
+  width: 140px;
+  height: 140px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.id-card-qr-box img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.id-card-name {
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+  color: var(--white);
+}
+
+.id-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--space-sm);
+}
+
+.id-card-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.id-card-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.id-card-val {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Stamps Grid layout */
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.stamp-item {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed #CFD8DC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-xs);
+  cursor: pointer;
+  background-color: var(--bg-light);
+  transition: var(--transition);
+  position: relative;
+}
+
+.stamp-item.unlocked {
+  border: 3px solid var(--primary-green);
+  background: linear-gradient(135deg, var(--light-green) 0%, #FFFFFF 100%);
+  box-shadow: 0 4px 15px rgba(27, 94, 32, 0.1);
+  transform: rotate(-3deg);
+}
+
+.stamp-item-icon {
+  font-size: 2.2rem;
+  margin-bottom: var(--space-xxs);
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.stamp-item.unlocked .stamp-item-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.stamp-item-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stamp-item.unlocked .stamp-item-title {
+  color: var(--primary-green);
+}
+
+.stamp-item-date {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: var(--space-xxs);
+}
+
+/* Inline Edit Medical Panel overlay */
+.medical-edit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Timeline Styles */
+.timeline-trail {
+  position: relative;
+  padding-left: var(--space-lg);
+  border-left: 2px solid var(--border-color);
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.timeline-node {
+  position: relative;
+}
+
+.timeline-node-marker {
+  position: absolute;
+  left: -37px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  z-index: 2;
+}
+
+.timeline-badge-marker {
+  font-size: 0.95rem;
+}
+
+.timeline-hike-marker {
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-node-content {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.timeline-node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xxs);
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.timeline-node-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.timeline-node-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.timeline-node-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 992px) {
+  .passport-layout {
+    grid-template-columns: 1fr;
+  }
+  .id-card-element {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}

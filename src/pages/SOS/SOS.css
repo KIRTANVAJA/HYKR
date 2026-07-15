@@ -1,0 +1,126 @@
+.sos-page-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) 0;
+}
+
+.sos-card-danger {
+  border-color: rgba(255, 59, 48, 0.3);
+  background-color: rgba(255, 59, 48, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  border-radius: var(--border-radius);
+}
+
+.sos-trigger-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-system-error) 0%, #8b100a 100%);
+  color: var(--color-text-primary);
+  border: 4px solid var(--color-bg-primary);
+  box-shadow: 0 10px 30px rgba(255, 59, 48, 0.4), var(--danger-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  margin: var(--space-xl) 0;
+  font-family: var(--font-headings);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.sos-trigger-circle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 59, 48, 0.6), var(--danger-glow);
+}
+
+.sos-trigger-circle:active {
+  transform: scale(0.95);
+}
+
+/* Check-in panel styles */
+.checkin-circle-timer {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--color-system-warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--font-monospaced);
+  color: var(--color-system-warning);
+  background-color: var(--color-bg-surface-elevated);
+  box-shadow: var(--box-shadow);
+  margin: var(--space-lg) 0;
+}
+
+/* Modal warnings */
+.sos-overlay-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 13, 11, 0.98);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  padding: var(--space-lg);
+}
+
+.sos-modal-content {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: var(--space-2xl) var(--space-xl);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.sos-modal-timer {
+  font-size: 5rem;
+  font-weight: 900;
+  font-family: var(--font-monospaced);
+  color: var(--color-system-error);
+  line-height: 1;
+}
+
+.sos-modal-log {
+  width: 100%;
+  background-color: var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+  text-align: left;
+  font-family: var(--font-monospaced);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+@media (max-width: 768px) {
+  .sos-page-layout {
+    grid-template-columns: 1fr;
+  }
+}
+

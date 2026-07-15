@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HYKR | Interactive Map Explorer</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d7e4ec",
+                    "surface-container-low": "#e9f6fd",
+                    "surface-container-high": "#ddeaf2",
+                    "on-primary-fixed-variant": "#0c5216",
+                    "on-primary-container": "#90d689",
+                    "primary-fixed-dim": "#91d78a",
+                    "secondary-container": "#91f78e",
+                    "tertiary-fixed": "#ffe088",
+                    "on-secondary-fixed": "#002204",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#78dc77",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#cfdce4",
+                    "on-surface": "#111d23",
+                    "background": "#f4faff",
+                    "surface-container": "#e3f0f8",
+                    "on-primary-fixed": "#002203",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00731e",
+                    "outline-variant": "#c0c9bb",
+                    "primary": "#00450d",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#cca830",
+                    "surface-container-highest": "#d7e4ec",
+                    "secondary": "#006e1c",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#2a6b2c",
+                    "surface-bright": "#f4faff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005313",
+                    "primary-container": "#1b5e20",
+                    "inverse-surface": "#263238",
+                    "tertiary": "#735c00",
+                    "surface": "#f4faff",
+                    "on-surface-variant": "#41493e",
+                    "inverse-primary": "#91d78a",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "inverse-on-surface": "#e6f3fb",
+                    "outline": "#717a6d",
+                    "on-tertiary-container": "#4f3e00",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#94f990",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-background": "#111d23",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#acf4a4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "stack-md": "24px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "stack-sm": "12px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .marker-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .bottom-sheet {
+            transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Top Navigation Shell (TopAppBar) -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl shadow-[0px_10px_30px_rgba(38,50,56,0.04)]">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-display-lg text-headline-lg tracking-tighter text-primary">HYKR</h1>
+</div>
+<!-- Desktop Search Bar Integrated -->
+<div class="hidden md:flex flex-1 max-w-xl mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary text-body-md" placeholder="Search trails, peaks, or campsites..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex font-label-md text-label-md text-primary dark:text-primary-fixed font-bold border-b-2 border-primary">Explore</button>
+<button class="hidden md:flex font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Track</button>
+<div class="w-10 h-10 rounded-full bg-primary overflow-hidden border-2 border-white shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up professional portrait of a rugged outdoor adventurer with a kind smile, wearing a high-quality forest green technical fleece. The lighting is natural and soft, suggestive of an early morning in the mountains. The background is a cream-colored minimalist wall, maintaining a clean and premium light-mode aesthetic for the profile avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC83CB7j9YAIwdUWg9fWyv0qru9lIxwnK4KAYyXIrJBM1gNI3baW7OkDbHnf35AjM8zUTEtKSGybNbI2Pxe5vlLaEQsNBxiss2Vtc2FH2vdm8iH0_5PiIDTL7zQVnN6NRDLkoI9STta5PDtI76g5JqvGPgUVJ-pcOPJso07Umr8uw5tp8tvUXfENvfk_Fis1U8kWhcxZp5JieOYY_YkqrB4nu8jCKKAxMBAWnuepMYBB0PZmTWTQwGmIjH0-v6pc0eds3AYa5X90yam"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Mobile Search Bar (Sticky below Header) -->
+<div class="md:hidden fixed top-20 left-0 w-full px-margin-mobile z-40 mt-4">
+<div class="glass rounded-2xl shadow-[0px_10px_30px_rgba(38,50,56,0.08)] p-1 flex items-center">
+<span class="material-symbols-outlined ml-4 text-outline">search</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md py-3 px-2" placeholder="Search trails..." type="text"/>
+<button class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center mr-1">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</div>
+<!-- Main Map Canvas -->
+<main class="relative w-full h-screen overflow-hidden pt-20">
+<!-- Mock Map Background -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-screen object-cover scale-110" data-alt="A high-altitude topographic map perspective of a majestic mountain range during the golden hour. The landscape features intricate rocky ridges, deep valleys with winding rivers, and patches of vibrant green alpine meadows. The lighting is warm and directional, highlighting the dramatic textures of the terrain. The aesthetic is professional and high-contrast, suitable for a premium navigation interface." data-location="Swiss Alps" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpJm6MFqAzZWjzz-AjmOyG0Bj89OIw4xc2cwZXFMm8tSYBHrzmzGCYfO9_I9ft2tYBxkGsszCLxOXmppyxMkQFfLvJEZecAJzIws2vdBhZyTHrOoMo2AQFTwZZZIb-IZKtG9VltlJJJlMxua3WvzCgsDWKmkTE-wcyfwErSeNPdFTXszGK9iMXSKPliUoUES6Y78EMPp_-MANriwXG9uZMBDRGqdOgX3vYDeCgpgipZha2Qv8HzL_IECQYbVsKYJfWlSkcShK5Ic5a"/>
+<!-- Trail Path Overlays (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 1000 1000">
+<path d="M200,800 Q400,750 500,600 T800,400" fill="none" opacity="0.6" stroke="#1B5E20" stroke-dasharray="8 4" stroke-width="4"></path>
+<path d="M100,500 C300,550 400,450 600,300" fill="none" opacity="0.6" stroke="#735C00" stroke-dasharray="8 4" stroke-width="4"></path>
+</svg>
+<!-- Map Markers -->
+<!-- Active Trailhead -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="relative flex flex-col items-center group cursor-pointer" onclick="toggleBottomSheet()">
+<div class="marker-pulse absolute -inset-2 bg-primary/20 rounded-full"></div>
+<div class="w-12 h-12 bg-primary rounded-full border-4 border-white shadow-lg flex items-center justify-center text-white z-10 transition-transform active:scale-90">
+<span class="material-symbols-outlined">hiking</span>
+</div>
+<div class="mt-2 glass px-3 py-1 rounded-full shadow-sm">
+<span class="text-label-md font-bold text-primary">Eagle's Peak Trail</span>
+</div>
+</div>
+</div>
+<!-- Campsite Marker -->
+<div class="absolute top-[40%] left-[65%] z-10 opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-8 h-8 bg-tertiary rounded-full border-2 border-white shadow-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">playground</span>
+</div>
+</div>
+</div>
+<!-- Viewpoint Marker -->
+<div class="absolute top-[65%] left-[30%] z-10 opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-8 h-8 bg-secondary rounded-full border-2 border-white shadow-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Map Controls -->
+<div class="absolute right-6 top-32 md:top-24 flex flex-col gap-3 z-30">
+<button class="glass w-12 h-12 rounded-2xl flex items-center justify-center text-primary shadow-lg hover:bg-white transition-all active:scale-95">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<div class="flex flex-col bg-white/80 backdrop-blur-md rounded-2xl shadow-lg overflow-hidden border border-white/20">
+<button class="w-12 h-12 flex items-center justify-center text-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="h-[1px] bg-outline-variant/30 mx-2"></div>
+<button class="w-12 h-12 flex items-center justify-center text-primary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<button class="bg-primary w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Sliding Bottom Sheet (Trail Details) -->
+<div class="bottom-sheet fixed bottom-0 left-0 right-0 z-40 translate-y-[calc(100%-80px)] md:translate-y-[calc(100%-120px)]" id="bottomSheet">
+<div class="max-w-3xl mx-auto">
+<!-- Pull Tab Area -->
+<div class="bg-white/95 backdrop-blur-xl rounded-t-[32px] p-4 flex flex-col items-center cursor-pointer shadow-[0px_-20px_40px_rgba(0,0,0,0.05)]" onclick="toggleBottomSheet()">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mb-4"></div>
+<div class="w-full flex justify-between items-center px-4 mb-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Eagle's Peak Loop</h2>
+<p class="text-on-surface-variant font-body-md">Bernese Oberland, Switzerland</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-tertiary-container/20 text-on-tertiary-container px-3 py-1 rounded-full text-label-md font-bold">HARD</span>
+<span class="text-label-md text-on-surface-variant mt-1">12.4 km • 6.5h</span>
+</div>
+</div>
+</div>
+<!-- Expanded Content -->
+<div class="bg-white px-8 pb-32 md:pb-12 h-[618px] overflow-y-auto hide-scrollbar">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-stack-md">
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-1">
+<span class="text-label-md text-outline">Elevation Gain</span>
+<span class="font-headline-md text-primary">1,120 m</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-1">
+<span class="text-label-md text-outline">Max Altitude</span>
+<span class="font-headline-md text-primary">2,450 m</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-1">
+<span class="text-label-md text-outline">Route Type</span>
+<span class="font-headline-md text-primary">Loop</span>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-1">
+<span class="text-label-md text-outline">Popularity</span>
+<span class="font-headline-md text-primary">High</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Elevation Profile</h3>
+<div class="w-full h-32 bg-surface-container-lowest rounded-2xl relative mb-stack-lg border border-surface-container">
+<!-- Custom SVG for Elevation Graph -->
+<svg class="w-full h-full p-2" preserveaspectratio="none" viewbox="0 0 400 100">
+<defs>
+<lineargradient id="grad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(27, 94, 32, 0.2);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(27, 94, 32, 0);stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q50,70 100,40 T200,60 T300,20 T400,80 L400,100 L0,100 Z" fill="url(#grad)"></path>
+<path d="M0,80 Q50,70 100,40 T200,60 T300,20 T400,80" fill="none" stroke="#1B5E20" stroke-width="2"></path>
+</svg>
+<div class="absolute bottom-2 left-4 text-[10px] text-outline">0 km</div>
+<div class="absolute bottom-2 right-4 text-[10px] text-outline">12.4 km</div>
+</div>
+<div class="flex gap-4 mb-stack-lg overflow-x-auto hide-scrollbar pb-2">
+<img class="w-48 h-32 object-cover rounded-2xl flex-shrink-0" data-alt="A wide-angle landscape photograph of a rugged mountain peak piercing a clear blue sky. The foreground shows scattered jagged rocks and sparse alpine grass. The lighting is crisp and midday, creating sharp contrasts and deep shadows. The overall mood is epic and adventurous, reflecting the sturdiness of the HYKR brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABNGC93FQyqPU-edjcZ2ZA1A4b4kExfGvDzCWEuGnK0xN23ZU4TLkMG0E767yL7LqukGuDlYU9iWhj8jKH5rZ66VfD50ufMOMlo_0vgYKpQTxtRiP7Gyagccwo1lIcMtIaxSScIqWqM39Kq74ZHD3UhLk0fPDpTQDycWLg7HzGFjl7SKtaicRZPx6Rl6in4j5gNBhydAY3ouPf2ts4Labf_ia0qX1TKb1qXW0H2frAqN92JovDZtVrgU25N8aP7NZHpizbNVtjoHXv"/>
+<img class="w-48 h-32 object-cover rounded-2xl flex-shrink-0" data-alt="A serene lake nestled between pine-covered hills in the high mountains. The water's surface is perfectly still, reflecting the emerald green trees and the pale blue sky. The lighting is soft and diffused, conveying a sense of sophistication and serenity. This high-end photographic composition emphasizes the natural beauty of the basecamp aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdX2Wk4orbBZ0g08FUFis2XMDa0Z4zebtzugOtg4tlqn2UBNDGtjLOS83pTmWZCjkFpLkmG4MVURSbfjg0jwVePTnf-IH8KaQO0exPtbmm5U371Mir5ojr4ldB45oddvSmB9JA_7vAeyWtlcBEVCrfRiZcK411RWf4lLtca-JKDRLxODa0_4xfyqNKAKYWH6n8ziY5x5L-FgR9iwXXZH9uYbBm-232tS3agRbIqXb9-JzsaGwaSilI7pZNNGQik5BODT8Dd3jfuxJ0"/>
+<img class="w-48 h-32 object-cover rounded-2xl flex-shrink-0" data-alt="A dramatic mountain valley at dusk, with the last rays of sunlight hitting the very top of a snow-capped peak. The lower valley is in deep, cool blue shadow, with a few warm lights from a distant cabin twinkling. The composition is atmospheric and immersive, capturing the rugged capability of professional outdoor gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsXCXgem0uy34G2KwpwHuR6Anta9RLYzEYm8N8NoRHNFPytg0Rbb6P8ND2ud5cXCetE8BZ8fLXIFpC6CP1YW8LQSaBAK0_UzwA6bkxjYm_oy4D4zUCnCt9g8VrjgQFGkbv_HlT9ykpA8t59IhOCOui349sGlfcfVbgyTFpEOAryWF1B-DlxZTsW_aQ-JVVtrnadPcxzLxDrkGzP20xfVTK7y0b6OXnQbgR06rh9mlXw40gcE0Yq1zosUIw7qRWUHt14_P6T30n1DDh"/>
+</div>
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-primary/95 transition-all shadow-lg active:scale-[0.98]">
+<span class="material-symbols-outlined">navigation</span>
+                            Start Navigation
+                        </button>
+<div class="flex gap-4">
+<button class="flex-1 bg-secondary-container text-on-secondary-container py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-secondary-container/80 transition-all">
+<span class="material-symbols-outlined">download</span>
+                                Offline Map
+                            </button>
+<button class="w-16 h-16 bg-surface-container flex items-center justify-center rounded-2xl hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-4 bg-white/80 dark:bg-surface-container/80 backdrop-blur-xl rounded-t-xl z-50 shadow-[0px_-10px_30px_rgba(38,50,56,0.04)]">
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl px-4 py-1 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-md text-label-md">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label-md text-label-md">Track</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Community</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-surface-container-low transition-all duration-150">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-md text-label-md">Shop</span>
+</div>
+</nav>
+<script>
+        let isSheetOpen = false;
+        function toggleBottomSheet() {
+            const sheet = document.getElementById('bottomSheet');
+            if (isSheetOpen) {
+                sheet.style.transform = "translateY(calc(100% - 80px))";
+                if(window.innerWidth >= 768) {
+                    sheet.style.transform = "translateY(calc(100% - 120px))";
+                }
+            } else {
+                sheet.style.transform = "translateY(0)";
+            }
+            isSheetOpen = !isSheetOpen;
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isSheetOpen) toggleBottomSheet();
+        });
+
+        // Responsiveness adjustment for sheet initial state
+        window.addEventListener('resize', () => {
+            if (!isSheetOpen) {
+                const sheet = document.getElementById('bottomSheet');
+                if(window.innerWidth >= 768) {
+                    sheet.style.transform = "translateY(calc(100% - 120px))";
+                } else {
+                    sheet.style.transform = "translateY(calc(100% - 80px))";
+                }
+            }
+        });
+    </script>
+</body></html>

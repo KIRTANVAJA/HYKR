@@ -1,0 +1,492 @@
+/* HYKR Premium Full-Screen Navigation Map Stylesheet */
+
+.gps-tracking-page {
+  width: 100vw;
+  height: calc(100vh - 68px); /* Fills screen below 68px Navbar */
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  background-color: var(--color-bg-primary);
+}
+
+/* 1. Full-Screen Map Div */
+#gps-map-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+#gps-map-container.fullscreen {
+  border-radius: 0 !important;
+}
+
+/* 2. Floating Collapsible Sidebar (Left) */
+.gps-sidebar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  width: 380px;
+  height: calc(100% - 32px);
+  background: rgba(19, 25, 22, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible; /* Stays visible for the toggle handle tab */
+}
+
+.gps-sidebar.collapsed {
+  transform: translateX(-400px); /* Slides completely out of view */
+}
+
+/* Sidebar Toggle Handle */
+.gps-sidebar-toggle-handle {
+  position: absolute;
+  left: 100%;
+  top: 24px;
+  z-index: 11;
+  width: 24px;
+  height: 48px;
+  background-color: rgba(19, 25, 22, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--box-shadow);
+  color: var(--color-text-secondary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.gps-sidebar-toggle-handle:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-primary);
+}
+
+.gps-sidebar-header {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-bg-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gps-sidebar-tabs {
+  display: flex;
+  background-color: var(--color-bg-surface-elevated);
+  padding: var(--space-xxs);
+  border-bottom: 1px solid var(--color-bg-surface-elevated);
+}
+
+.sidebar-tab {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
+  border-radius: var(--border-radius);
+}
+
+.sidebar-tab.active {
+  background-color: var(--color-bg-surface);
+  color: var(--color-accent-primary);
+  box-shadow: var(--box-shadow);
+}
+
+.gps-sidebar-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbar for Sidebar Contents */
+.gps-sidebar-content::-webkit-scrollbar {
+  width: 4px;
+}
+.gps-sidebar-content::-webkit-scrollbar-thumb {
+  background: var(--color-bg-surface-elevated);
+  border-radius: 2px;
+}
+
+/* Search Suggestions List */
+.gps-search-suggestions {
+  background: rgba(19, 25, 22, 0.98);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  margin-top: 6px;
+  padding: 6px 0;
+  max-height: 180px;
+  overflow-y: auto;
+  list-style: none;
+  box-shadow: var(--box-shadow);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  margin-bottom: 0;
+}
+
+.gps-search-suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--color-bg-surface-elevated);
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.gps-search-suggestions li:last-child {
+  border-bottom: none;
+}
+
+.gps-search-suggestions li:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-primary);
+}
+
+/* Radius selector grids */
+.gps-radius-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-xxs);
+}
+
+.radius-btn {
+  padding: 6px 0;
+  border: 1px solid var(--color-bg-surface-elevated);
+  background-color: var(--color-bg-surface);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.radius-btn.active {
+  background-color: var(--color-accent-primary);
+  color: #0A0D0B;
+  border-color: transparent;
+}
+
+.radius-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Categories Grid */
+.gps-category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.category-pill {
+  padding: 8px;
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  background-color: var(--color-bg-surface);
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-start;
+  color: var(--color-text-primary);
+}
+
+.category-pill:hover {
+  border-color: var(--color-accent-primary);
+  background-color: var(--color-bg-surface-elevated);
+}
+
+.category-pill.active {
+  background-color: var(--color-accent-primary);
+  color: #0A0D0B;
+  border-color: transparent;
+}
+
+/* Nearby POIs results card list */
+.gps-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gps-place-card {
+  padding: 8px 12px;
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.25s ease, transform 0.2s ease;
+  color: var(--color-text-primary);
+}
+
+.gps-place-card:hover {
+  border-color: var(--color-accent-primary);
+  background-color: var(--color-bg-surface-elevated);
+  transform: translateY(-1px);
+}
+
+/* OSRM Route visual previews */
+.gps-route-preview-box {
+  background-color: rgba(172, 255, 47, 0.03);
+  border: 1.5px solid var(--color-accent-primary);
+  border-radius: var(--border-radius);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  animation: fadeInEffect 0.25s ease-out;
+}
+
+.gps-live-stats-box {
+  padding: var(--space-sm);
+  background-color: var(--color-bg-surface-elevated);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gps-sensor-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  border-top: 1px solid var(--color-bg-surface-elevated);
+  padding-top: var(--space-md);
+  margin-top: auto;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-bg-surface-elevated);
+  border-radius: 50%;
+}
+
+.status-dot.active {
+  background-color: var(--color-accent-primary);
+  animation: pulseGreen 1.5s infinite;
+}
+
+/* 3. Top Floating Cockpit HUD */
+.gps-floating-hud {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: var(--space-md);
+  background: rgba(19, 25, 22, 0.95);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(10px);
+  padding: 10px 24px;
+  border-radius: 40px;
+  box-shadow: var(--box-shadow);
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideDown 0.35s ease-out;
+}
+
+.hud-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.hud-label {
+  font-size: 0.62rem;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.hud-val {
+  font-family: var(--font-monospaced);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--color-bg-surface-elevated);
+}
+
+@keyframes slideDown {
+  from { transform: translate(-50%, -40px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* 4. Floating Action Controls (Right) */
+.gps-floating-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(19, 25, 22, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--box-shadow);
+  transition: all 0.25s ease;
+}
+
+.control-btn:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-primary);
+  transform: translateY(-2px);
+}
+
+/* Layer menu float switcher */
+.gps-layer-menu {
+  position: absolute;
+  bottom: 0;
+  right: 50px;
+  width: 180px;
+  background-color: rgba(19, 25, 22, 0.98);
+  border: 1.5px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--box-shadow);
+  animation: fadeInEffect 0.2s ease;
+}
+
+.layer-menu-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-bg-surface-elevated);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.layer-option {
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: all 0.15s ease;
+}
+
+.layer-option:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-primary);
+}
+
+.layer-option.active {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-primary);
+  font-weight: 700;
+}
+
+/* 5. Responsive Adapters */
+@media (max-width: 900px) {
+  .gps-sidebar {
+    width: calc(100% - 32px);
+    height: 320px;
+    top: auto;
+    bottom: 16px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gps-sidebar.collapsed {
+    transform: translateY(340px); /* Collapses downwards on tablet/mobile */
+  }
+  .gps-sidebar-toggle-handle {
+    left: 24px;
+    top: -24px;
+    width: 48px;
+    height: 24px;
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    border-left: 1.5px solid var(--color-bg-surface-elevated);
+  }
+  .gps-sidebar-toggle-handle svg {
+    transform: rotate(90deg); /* rotates icon vertically */
+  }
+  .gps-floating-hud {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    gap: var(--space-xs);
+    max-width: 95%;
+  }
+  .hud-metric {
+    min-width: 50px;
+  }
+  .hud-val {
+    font-size: 0.85rem;
+  }
+  .hud-divider {
+    height: 20px;
+  }
+  .gps-floating-controls {
+    bottom: auto;
+    top: 16px;
+    right: 16px;
+  }
+}
+

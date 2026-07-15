@@ -1,0 +1,609 @@
+/* HYKR Trek Buddy - Social & Planning Stylesheet */
+
+:root {
+  --buddy-green: var(--color-accent-primary);
+  --buddy-green-hover: var(--primary-green-hover);
+  --buddy-light-green: var(--color-bg-surface-elevated);
+  --buddy-border: var(--color-bg-surface-elevated);
+  --buddy-bg-light: var(--color-bg-primary);
+  --buddy-white: var(--color-bg-surface);
+  --buddy-text-dark: var(--color-text-primary);
+  --buddy-text-muted: var(--color-text-secondary);
+  --buddy-gold: var(--color-system-warning);
+  --buddy-red: var(--color-system-error);
+}
+
+/* 1. LAYOUT PANELS */
+.buddy-page-wrapper {
+  background-color: var(--buddy-bg-light);
+  min-height: calc(100vh - var(--navbar-height));
+  padding: var(--space-xl) 0;
+  color: var(--buddy-text-dark);
+}
+
+.buddy-layout-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .buddy-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar Navigation Menu */
+.buddy-sidebar {
+  background: rgba(19, 25, 22, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buddy-nav-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--buddy-text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.buddy-nav-btn:hover {
+  background-color: var(--buddy-light-green);
+  color: var(--buddy-green);
+}
+
+.buddy-nav-btn.active {
+  background-color: var(--buddy-light-green);
+  color: var(--buddy-green);
+  border: 1px solid rgba(172, 255, 47, 0.2);
+}
+
+/* 2. TRIP CARDS GRID & FILTERS */
+.buddy-toolbar {
+  background: rgba(19, 25, 22, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.buddy-filters-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.buddy-filter-select {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--buddy-border);
+  font-size: 0.82rem;
+  color: var(--buddy-text-dark);
+  outline: none;
+  background-color: var(--buddy-white);
+  transition: var(--transition);
+}
+
+.buddy-filter-select:focus {
+  border-color: var(--buddy-green);
+  box-shadow: 0 0 0 2px rgba(172, 255, 47, 0.15);
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+.trip-card {
+  background: var(--buddy-white);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: var(--transition);
+  position: relative;
+}
+
+.trip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--box-shadow-hover);
+  border-color: var(--buddy-green);
+}
+
+.trip-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--buddy-border);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.trip-card-title {
+  font-family: var(--font-headings);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--buddy-text-dark);
+}
+
+.trip-card-dest {
+  font-size: 0.78rem;
+  color: var(--buddy-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trip-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.trip-meta-item {
+  color: var(--buddy-text-muted);
+}
+
+.trip-meta-item strong {
+  color: var(--buddy-text-dark);
+}
+
+.trip-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--buddy-border);
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+/* 3. TRIP ROOM CONSOLE */
+.room-container {
+  background: var(--buddy-white);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 580px;
+}
+
+.room-header {
+  background-color: var(--color-bg-surface-elevated);
+  border-bottom: 1px solid var(--buddy-border);
+  color: var(--buddy-text-dark);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.room-title {
+  font-family: var(--font-headings);
+  font-size: 1.3rem;
+  font-weight: 750;
+  color: var(--buddy-green);
+}
+
+.room-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  height: 520px;
+}
+
+@media (max-width: 768px) {
+  .room-layout-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.room-chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-right: 1px solid var(--buddy-border);
+}
+
+.chat-history {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--buddy-bg-light);
+}
+
+.chat-bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+}
+
+.chat-bubble-wrapper.mine {
+  align-self: flex-end;
+}
+
+.chat-bubble-wrapper.others {
+  align-self: flex-start;
+}
+
+.chat-bubble-author {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--buddy-text-muted);
+  margin-bottom: 2px;
+}
+
+.chat-bubble-wrapper.mine .chat-bubble-author {
+  text-align: right;
+}
+
+.chat-bubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.chat-bubble-wrapper.mine .chat-bubble {
+  background-color: var(--buddy-green);
+  color: var(--color-bg-primary);
+  border-top-right-radius: 2px;
+  font-weight: 600;
+}
+
+.chat-bubble-wrapper.others .chat-bubble {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--buddy-text-dark);
+  border-top-left-radius: 2px;
+  border: 1px solid var(--buddy-border);
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: var(--space-sm);
+  background-color: var(--buddy-white);
+  border-top: 1px solid var(--buddy-border);
+}
+
+/* Sidebar Panels inside Trip Room */
+.room-sidebar-panel {
+  padding: var(--space-md);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 100%;
+}
+
+/* Checklist Items styling */
+.room-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.room-checklist-item.completed span {
+  text-decoration: line-through;
+  color: var(--buddy-text-muted);
+}
+
+/* 4. ADVENTURER CARDS & COMMUNITY FEED */
+.adventurers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.adventurer-card {
+  background: var(--buddy-white);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-md);
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.adventurer-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--box-shadow-hover);
+  border-color: var(--buddy-green);
+}
+
+.adventurer-avatar-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+.adventurer-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--buddy-green);
+}
+
+.verified-id-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--buddy-green);
+  color: var(--color-bg-primary);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border: 2px solid var(--buddy-white);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.adventurer-name {
+  font-family: var(--font-headings);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--buddy-text-dark);
+}
+
+.feed-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.feed-card {
+  background: var(--buddy-white);
+  border: 1px solid var(--buddy-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-lg);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.feed-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.feed-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-author {
+  font-weight: 750;
+  font-size: 0.9rem;
+}
+
+.feed-time {
+  font-size: 0.72rem;
+  color: var(--buddy-text-muted);
+}
+
+.feed-actions {
+  display: flex;
+  gap: var(--space-md);
+  border-top: 1px solid var(--buddy-border);
+  padding-top: var(--space-xs);
+  margin-top: var(--space-xxs);
+}
+
+.feed-action-btn {
+  background: none;
+  border: none;
+  color: var(--buddy-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.feed-action-btn:hover {
+  color: var(--buddy-green);
+}
+
+/* 5. SAFETY REPORT BOARD */
+.report-alert-banner {
+  border-left: 5px solid var(--buddy-red);
+  background-color: rgba(255, 59, 48, 0.1);
+  color: var(--buddy-red);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  border: 1px solid rgba(255, 59, 48, 0.2);
+  border-left-width: 5px;
+}
+
+.safety-check-verified-badge {
+  background-color: rgba(172, 255, 47, 0.1);
+  color: var(--buddy-green);
+  border: 1px solid rgba(172, 255, 47, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.safety-check-warning-badge {
+  font-size: 0.72rem;
+  background-color: rgba(255, 149, 0, 0.1);
+  color: var(--color-system-warning);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 149, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.emergency-contact-box {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--color-system-error);
+  background-color: rgba(255, 59, 48, 0.1);
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--color-system-error);
+  text-align: center;
+}
+
+/* 6. BANNER & MODALS REDESIGN */
+.buddy-banner {
+  background: linear-gradient(135deg, var(--color-accent-dark) 0%, var(--color-bg-surface) 100%);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  padding: 32px;
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+  box-shadow: var(--box-shadow);
+}
+
+.buddy-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 13, 11, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.buddy-modal-overlay.modal-lv1 {
+  z-index: 2200;
+}
+
+.buddy-modal-overlay.modal-lv2 {
+  z-index: 2300;
+}
+
+.admin-modal-card {
+  background: rgba(19, 25, 22, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-bg-surface-elevated);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  color: var(--color-text-primary);
+}
+
+.admin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-bg-surface-elevated);
+}
+
+.admin-modal-header h3 {
+  font-family: var(--font-headings);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-accent-primary);
+}
+
+.admin-modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-modal-close-btn:hover {
+  color: var(--color-accent-primary);
+}
+
+.admin-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-bg-surface-elevated);
+  margin-top: 12px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 576px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

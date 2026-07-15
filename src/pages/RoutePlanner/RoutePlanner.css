@@ -1,0 +1,128 @@
+.route-planner-page {
+  padding: var(--space-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.planner-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.planner-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-lg);
+  height: 640px;
+}
+
+.planner-map-wrapper {
+  flex-grow: 1;
+  height: 400px;
+  background-color: var(--white);
+  border: 1.5px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--box-shadow);
+}
+
+.presets-row {
+  display: flex;
+  gap: var(--space-xxs);
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.presets-row::-webkit-scrollbar {
+  height: 4px;
+}
+
+.presets-row::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+.elevation-panel {
+  box-shadow: var(--box-shadow);
+}
+
+.elevation-canvas-box {
+  width: 100%;
+  position: relative;
+}
+
+.planner-expedition-card {
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: var(--box-shadow);
+}
+
+.planner-stats-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xs);
+  background-color: var(--bg-light);
+  border: 1.5px solid var(--border-color);
+  padding: var(--space-md) var(--space-xs);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.planner-stats-box .stat-unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  border-right: 1.5px solid var(--border-color);
+}
+
+.planner-stats-box .stat-unit:last-child {
+  border-right: none;
+}
+
+.planner-stats-box .stat-unit span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.planner-stats-box .stat-unit strong {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .planner-layout-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .planner-header-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .planner-map-wrapper {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-stats-box {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  .planner-stats-box .stat-unit {
+    border-right: none;
+    border-bottom: 1.5px solid var(--border-color);
+    padding-bottom: var(--space-xs);
+  }
+  .planner-stats-box .stat-unit:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}

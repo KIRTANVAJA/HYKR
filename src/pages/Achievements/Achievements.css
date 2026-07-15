@@ -1,0 +1,326 @@
+.achievements-page {
+  padding: var(--space-xl) 0;
+}
+
+.achievements-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.achievements-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-dark);
+  font-family: var(--font-display);
+}
+
+.achievements-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Rank Progression Card */
+.rank-progress-card {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.rank-details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.rank-badge-large {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  border: 3px solid var(--accent-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--white);
+  box-shadow: 0 4px 10px rgba(27, 94, 32, 0.3);
+}
+
+.rank-details h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+.total-xp-score {
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.total-xp-score span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.total-xp-score strong {
+  font-size: 1.6rem;
+  color: var(--primary-green);
+  font-family: var(--font-display);
+}
+
+.xp-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.xp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.xp-track {
+  height: 12px;
+  background-color: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  border-radius: 6px;
+  transition: width 0.5s ease-out;
+}
+
+/* Grid Layout */
+.achievements-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Stat tracks */
+.stat-tracker-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.stat-track-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stat-track-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.stat-track-info span {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-track-info strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.stat-track-progress-bar {
+  height: 8px;
+  background-color: var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-track-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+/* Milestones Row */
+.milestones-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.milestone-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+}
+
+.milestone-row.completed {
+  border-color: rgba(76, 175, 80, 0.25);
+  background-color: rgba(76, 175, 80, 0.03);
+}
+
+.milestone-status-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.milestone-row.completed .milestone-status-box {
+  background-color: var(--secondary-green);
+  border-color: var(--secondary-green);
+}
+
+.milestone-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+}
+
+.milestone-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.milestone-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.milestone-row.completed .milestone-name {
+  color: var(--primary-green);
+}
+
+.milestone-req {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.milestone-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+.milestone-row.completed .milestone-badge {
+  background-color: var(--light-green);
+  color: var(--primary-green);
+}
+
+/* Badges Vault List */
+.achievements-badges-directory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.badge-detail-card {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+  transition: all 0.2s ease;
+}
+
+.badge-detail-card.unlocked {
+  background-color: #ffffff;
+  border-color: rgba(76, 175, 80, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.badge-detail-icon {
+  font-size: 2.5rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(1);
+  opacity: 0.3;
+}
+
+.badge-detail-card.unlocked .badge-detail-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.badge-detail-name {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.badge-detail-card.unlocked .badge-detail-name {
+  color: var(--primary-green);
+}
+
+.badge-detail-xp {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--border-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badge-detail-card.unlocked .badge-detail-xp {
+  color: var(--accent-gold);
+  background-color: var(--accent-gold-glow);
+}
+
+.badge-detail-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.badge-unlocked-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--secondary-green);
+  margin-top: var(--space-xs);
+}
+
+.badge-locked-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+@media (max-width: 900px) {
+  .achievements-grid-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
