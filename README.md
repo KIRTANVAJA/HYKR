@@ -1,16 +1,74 @@
-# React + Vite
+# HYKR — Premium Adventure & Trail Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lightweight React app built with Vite powering the HYKR platform (homepage, trails, shop, admin dashboard, GPS tracking and more).
 
-Currently, two official plugins are available:
+Key highlights
+- Feature-rich pages: Trails, TrekBuddy, Shop (cart/checkout), Profile, Route Planner, SOS and Admin tools.
+- Modular component structure under `src/components` and page views under `src/pages`.
+- Uses Vite for fast HMR and build, React Router for navigation, Leaflet for mapping.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Tech stack
+- React 19
+- Vite
+- React Router
+- Leaflet (maps)
+- lucide-react (icons)
 
-## React Compiler
+Getting started
+1. Install dependencies:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+2. Run development server:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. Preview production build locally:
+
+```bash
+npm run preview
+```
+
+Available npm scripts (from `package.json`)
+- `dev` — start Vite dev server
+- `build` — build production artifacts
+- `preview` — preview built app locally
+- `lint` — run ESLint
+
+Project structure (important folders)
+- `src/` — main application source
+  - `components/` — reusable UI components (Navbar, Hero, TrekCard, etc.)
+  - `pages/` — top-level routes and views (Home, Trails, Shop, Admin, etc.)
+  - `context/` — app context and providers
+  - `data/` — mock data used for development
+  - `hooks/` — custom React hooks
+  - `css/` — global stylesheet
+
+Notes for developers
+- Mock data: see `src/data/mockData.js` and shop/trekBuddy mock files to bootstrap pages offline.
+- Admin pages are under `src/pages/Admin` and include analytics, user and product management UI scaffolding.
+- Mapping: Leaflet integration can be found in pages that require maps (search for `leaflet` usage).
+
+Contributing
+- Open an issue describing the change or feature.
+- Create a branch, implement the change, and open a PR.
+
+License
+- Add a license of your choice. This repository currently has no license file.
+
+Contact
+- For project questions or design assets, contact the maintainer or check the `/stitch_hykr_premium_platform_redesign` folder for branding and assets used in the UI mockups.
+
+---
+
+If you want this README expanded with architecture diagrams, deployment steps, or contributor guidelines, tell me which sections to add.
